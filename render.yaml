@@ -1,0 +1,34 @@
+# Render Blueprint — Nexora (single free web service, single-file app)
+# Deploy: Render Dashboard -> New -> Blueprint -> connect the Git repo
+# containing this folder, or create a Web Service manually with:
+#   Build command: pip install -r requirements.txt
+#   Start command: python app.py
+services:
+  - type: web
+    name: nexora
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.4"
+      - key: BOT_TOKEN
+        sync: false # set in Render dashboard, never commit
+      - key: BOT_USERNAME
+        value: Dhikr12_Bot
+      - key: BOT_NAME
+        value: Nexora
+      - key: ADMIN_ID
+        sync: false # your numeric Telegram ID
+      - key: MINIAPP_URL
+        sync: false # optional: defaults to RENDER_EXTERNAL_URL
+      - key: DB_PATH
+        value: nexora.db
+      - key: BASE_RATE
+        value: "0.001"
+      - key: MIN_WITHDRAWAL
+        value: "0.01"
+      - key: STAR_PACKS
+        value: "10:0.1,50:0.6,100:1.4"
